@@ -1,8 +1,8 @@
 import { useState, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Award, Users, CheckCircle2, ShieldAlert } from 'lucide-react';
-import { useChongRungTimKiem } from '../moc_tuy_chinh/useChongRungTimKiem_Hook.js';
-import { useGoiDuLieu } from '../moc_tuy_chinh/useGoiDuLieu_Hook.js';
+import { useChongRungTimKiem } from '../hook/useChongRungTimKiem_Hook.js';
+import { useGoiDuLieu } from '../hook/useGoiDuLieu_Hook.js';
 import {
   goiLayThongKeVaPhoDiem,
   goiLayBangDiemDeThi,
