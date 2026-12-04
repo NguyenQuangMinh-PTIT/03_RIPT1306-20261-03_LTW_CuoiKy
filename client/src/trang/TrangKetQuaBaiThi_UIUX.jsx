@@ -249,8 +249,4 @@ export const TrangKetQuaBaiThi = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangKetQuaBaiThi (Exam Result & Answer Review Page)
- * - Chức năng: Hiển thị điểm số, tỷ lệ đúng, thời gian làm bài, số lần rời tab và bảng đối chiếu chi tiết từng câu hỏi kèm giải thích đáp án sau khi nộp bài.
- * - Kiến thức áp dụng: React Router Dynamic Route (useParams :luotThiId), Custom Hook (useGoiDuLieu), Semantic HTML (<article>, <ul>/<li>), Stable Keys (_id).
- */
+
