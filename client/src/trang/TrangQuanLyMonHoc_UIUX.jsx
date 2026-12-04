@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { Plus, Pencil, Trash2, Search, X, BookOpen } from 'lucide-react';
-import { useChongRungTimKiem } from '../moc_tuy_chinh/useChongRungTimKiem_Hook.js';
-import { useGoiDuLieu } from '../moc_tuy_chinh/useGoiDuLieu_Hook.js';
+import { useChongRungTimKiem } from '../hook/useChongRungTimKiem_Hook.js';
+import { useGoiDuLieu } from '../hook/useGoiDuLieu_Hook.js';
 import {
   goiLayDanhSachMonHoc,
   goiTaoMonHoc,
