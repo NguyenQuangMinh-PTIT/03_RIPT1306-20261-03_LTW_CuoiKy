@@ -134,8 +134,3 @@ export const BangDieuHuongCauHoi = ({ dangNopBai = false, khiYeuCauNopBai }) => 
     </aside>
   );
 };
-/*
- * [GHI CHÚ HÀM]: BangDieuHuongCauHoi (Redux-Connected Question Palette Component)
- * - Chức năng: Hiển thị lưới toàn bộ câu hỏi trong bài thi với màu sắc phân biệt rõ: đã làm (xanh lá), chưa làm (xám), đánh dấu xem lại (vàng có cờ) và câu hiện tại (viền xanh dương).
- * - Kiến thức áp dụng: Redux Toolkit (useSelector, useDispatch), React useMemo tính nhanh thống kê câu làm, Stable List Key (_id), HTML ngữ nghĩa (<aside>).
- */
