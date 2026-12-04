@@ -92,11 +92,7 @@ const luocDoCauHoi = new mongoose.Schema(
     collection: 'cauhois',
   }
 );
-/*
- * [GHI CHÚ HÀM]: kiemTraDanhSachDapAnHopLe (Mongoose custom validator)
- * - Chức năng: Ràng buộc toàn vẹn dữ liệu ở tầng Schema — đảm bảo mọi câu hỏi có từ 2 đáp án trở lên và số đáp án đúng khớp với loại câu hỏi (1 đáp án hay nhiều đáp án).
- * - Kiến thức áp dụng: Mongoose Embedded Subdocument (luocDoDapAn), Custom Validator, Array.prototype.filter, toàn vẹn dữ liệu CSDL NoSQL.
- */
+
 
 luocDoCauHoi.index({ monHoc: 1, doKho: 1, kichHoat: 1 });
 
