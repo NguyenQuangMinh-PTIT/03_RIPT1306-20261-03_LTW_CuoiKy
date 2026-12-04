@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, Play, History, ShieldAlert } from 'lucide-react';
-import { useGoiDuLieu } from '../moc_tuy_chinh/useGoiDuLieu_Hook.js';
+import { useGoiDuLieu } from '../hook/useGoiDuLieu_Hook.js';
 import { goiLayLichSuThiCaNhan } from '../dich_vu_api/LuotThi_DichVuAPI.js';
 import {
   dinhDangNgayGioVN,
