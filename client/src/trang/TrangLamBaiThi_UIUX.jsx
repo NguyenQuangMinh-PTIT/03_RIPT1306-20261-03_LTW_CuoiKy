@@ -328,8 +328,3 @@ export const TrangLamBaiThi = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangLamBaiThi (Live Exam Room Page Component)
- * - Chức năng: Phòng thi trực tuyến trung tâm kết hợp Redux Toolkit (quản lý câu chọn, đánh dấu xem lại, lưu nháp localStorage + server), đồng hồ chuẩn server (F5 không reset, hết giờ tự nộp) và giám sát rời tab (visibilitychange).
- * - Kiến thức áp dụng: React Router useParams & useNavigate, Redux Toolkit (useSelector, useDispatch), React Hooks (useState, useEffect cleanup, useRef, useMemo, useCallback), Custom Hook useCanhBaoRoiTab.
- */
