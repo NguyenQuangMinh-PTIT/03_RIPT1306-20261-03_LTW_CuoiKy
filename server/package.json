@@ -1,0 +1,26 @@
+{
+  "name": "he-thong-thi-trac-nghiem-server",
+  "version": "1.0.0",
+  "description": "Backend RESTful API cho Hệ thống Thi trắc nghiệm trực tuyến - Bài tập lớn Lập trình Web Đề tài 2",
+  "type": "module",
+  "main": "MayChuChinh_Server.js",
+  "scripts": {
+    "start": "node MayChuChinh_Server.js",
+    "dev": "nodemon MayChuChinh_Server.js",
+    "seed": "node du_lieu_mau/tao_du_lieu_mau_Seed.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
