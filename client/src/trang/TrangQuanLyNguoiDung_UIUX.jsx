@@ -1,8 +1,8 @@
 import { useState, useCallback } from 'react';
 import { Plus, Pencil, Trash2, Lock, Unlock, Search, X } from 'lucide-react';
 import { useXacThuc } from '../ngu_canh/XacThuc_Context.jsx';
-import { useChongRungTimKiem } from '../moc_tuy_chinh/useChongRungTimKiem_Hook.js';
-import { useGoiDuLieu } from '../moc_tuy_chinh/useGoiDuLieu_Hook.js';
+import { useChongRungTimKiem } from '../hook/useChongRungTimKiem_Hook.js';
+import { useGoiDuLieu } from '../hook/useGoiDuLieu_Hook.js';
 import {
   goiLayDanhSachNguoiDung,
   goiTaoNguoiDung,
