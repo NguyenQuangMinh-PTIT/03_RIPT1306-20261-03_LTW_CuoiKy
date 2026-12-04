@@ -278,8 +278,4 @@ export const TrangDanhSachKyThi = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangDanhSachKyThi (LMS360-Styled Exam Catalog Page)
- * - Chức năng: Danh sách kỳ thi chia rõ 2 khu vực (Bộ lọc & Vào thi bằng mã đề / Lưới thẻ đề thi nổi), tích hợp thanh chọn môn bám dính và đồng bộ từ khóa từ thanh tìm kiếm Header.
- * - Kiến thức áp dụng: React Router useSearchParams & useNavigate, Custom Hooks (useChongRungTimKiem, useGoiDuLieu), Composition với ThanhMonHocNhanh & TieuDePhanMuc.
- */
+
