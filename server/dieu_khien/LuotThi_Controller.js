@@ -16,11 +16,7 @@ const taiBanDoCauHoiTheoCauTruc = async (cauTrucDaTron) => {
   const danhSachCauHoi = await CauHoi.find({ _id: { $in: danhSachId } }).lean();
   return new Map(danhSachCauHoi.map((ch) => [ch._id.toString(), ch]));
 };
-/*
- * [GHI CHÚ HÀM]: taiBanDoCauHoiTheoCauTruc
- * - Chức năng: Tải một lần toàn bộ câu hỏi của lượt thi từ MongoDB và lập bảng ánh xạ Map<cauHoiId, CauHoi> phục vụ ẩn đáp án hoặc chấm điểm O(1).
- * - Kiến thức áp dụng: MongoDB $in query, Mongoose .lean(), ES6 Map, tối ưu tránh N+1 query.
- */
+
 
 const chotLuotThiBoDoDaHetHan = async (luotThi) => {
   const banDoCauHoi = await taiBanDoCauHoiTheoCauTruc(luotThi.cauTrucDaTron);
@@ -46,11 +42,7 @@ const chotLuotThiBoDoDaHetHan = async (luotThi) => {
   await luotThi.save();
   return luotThi;
 };
-/*
- * [GHI CHÚ HÀM]: chotLuotThiBoDoDaHetHan
- * - Chức năng: Tự động chấm chốt lượt thi bị thí sinh tắt trình duyệt bỏ dở khi đã quá thời điểm hết hạn (dựa hoàn toàn trên bản nháp đã lưu trước khi hết giờ, không nhận đáp án nộp trễ).
- * - Kiến thức áp dụng: Async/Await, chấm bài tập trung ở server, xử lý trạng thái phiên thi bị gián đoạn.
- */
+
 
 export const batDauHoacTiepTucThi = bocBatLoiAsync(async (req, res) => {
   const { deThiId, maDe } = req.body || {};
@@ -87,7 +79,6 @@ export const batDauHoacTiepTucThi = bocBatLoiAsync(async (req, res) => {
     );
   }
 
-  // Kiểm tra xem thí sinh có lượt thi đang làm dở không
   const luotDangLam = await LuotThi.findOne({
     deThi: deThi._id,
     thiSinh: thiSinhId,
@@ -100,7 +91,7 @@ export const batDauHoacTiepTucThi = bocBatLoiAsync(async (req, res) => {
       hienTai.getTime();
 
     if (conThoiGianMs > 0) {
-      // Khôi phục đúng phiên thi cũ (F5 hoặc mở lại không reset đồng hồ và không xáo lại đề)
+
       const banDoCauHoi = await taiBanDoCauHoiTheoCauTruc(luotDangLam.cauTrucDaTron);
       const danhSachCauHoiAnDapAn = anDapAnDungChoClient(
         luotDangLam.cauTrucDaTron,
@@ -134,7 +125,6 @@ export const batDauHoacTiepTucThi = bocBatLoiAsync(async (req, res) => {
       });
     }
 
-    // Nếu phiên dang_lam đã hết hạn thì tự động chốt từ bản nháp cũ
     await chotLuotThiBoDoDaHetHan(luotDangLam);
   }
 
@@ -221,11 +211,6 @@ export const batDauHoacTiepTucThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: batDauHoacTiepTucThi
- * - Chức năng: Khởi tạo lượt thi mới (trộn đề & đáp án riêng cho từng thí sinh, chốt mốc thoiDiemBatDau/thoiDiemHetHan ở server, ẩn hoàn toàn đáp án đúng) hoặc khôi phục phiên đang làm khi thí sinh F5 tải lại trang.
- * - Kiến thức áp dụng: Server-authoritative Timer (F5 không reset giờ), Fisher-Yates Shuffle Snapshot, Answer Stripping (bảo mật đề thi), kiểm tra giờ mở/đóng & giới hạn lượt thi.
- */
 
 export const layChiTietLuotThi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -276,7 +261,6 @@ export const layChiTietLuotThi = bocBatLoiAsync(async (req, res) => {
         soLanRoiTab: luotThi.soLanRoiTab,
         deThi: luotThi.deThi,
         thiSinh: luotThi.thiSinh,
-        // Khi đang làm tuyệt đối không gửi đáp án đúng
         danhSachCauHoi: anDapAnDungChoClient(
           luotThi.cauTrucDaTron,
           banDoCauHoi,
@@ -316,11 +300,7 @@ export const layChiTietLuotThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: layChiTietLuotThi
- * - Chức năng: Lấy chi tiết một lượt thi — nếu đang làm bài (F5 khôi phục) thì trả đề đã ẩn đáp án kèm giờ còn lại theo server; nếu đã nộp thì trả điểm số và chi tiết đáp án/giải thích.
- * - Kiến thức áp dụng: Ownership Check (HTTP 403), Mongoose Nested Populate, phân tách DTO đang thi vs đã nộp đảm bảo tuyệt đối không lộ đáp án trước khi nộp.
- */
+
 
 export const luuNhapBaiThi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -398,11 +378,7 @@ export const luuNhapBaiThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: luuNhapBaiThi
- * - Chức năng: Xử lý PATCH /api/attempts/:id/draft — đồng bộ định kỳ các câu đã chọn và đánh dấu xem lại của thí sinh lên MongoDB (kết hợp lưu localStorage ở client).
- * - Kiến thức áp dụng: HTTP PATCH, ES6 Map & Set lọc sạch đáp án hợp lệ theo cauTrucDaTron, kiểm tra quyền sở hữu và thời hạn server.
- */
+
 
 export const ghiNhanRoiTab = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -446,11 +422,7 @@ export const ghiNhanRoiTab = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: ghiNhanRoiTab
- * - Chức năng: Ghi nhận số lần và mốc thời gian thí sinh rời tab trình duyệt (khi sự kiện visibilitychange kích hoạt) để hiển thị cảnh báo và báo cáo cho Giảng viên.
- * - Kiến thức áp dụng: MongoDB Atomic Update Operators ($inc tăng nguyên tử, $push thêm nhật ký lồng nhau), chống race condition khi nhiều sự kiện xảy ra liên tiếp.
- */
+
 
 export const nopBaiThi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -476,7 +448,7 @@ export const nopBaiThi = bocBatLoiAsync(async (req, res) => {
   const deThi = luotThi.deThi;
   const hienTai = new Date();
   const hienTaiMs = hienTai.getTime();
-  // Chỉ áp dụng biên độ trễ mạng nhỏ (mặc định 5s) cho luồng tự động nộp ngay tại 00:00; nộp tay quá giờ bị từ chối tuyệt đối
+
   const bienDoTreMangMs = tuDongNop ? bienMoiTruong.thoiGianAnHanGiay * 1000 : 0;
 
   if (hienTaiMs < deThi.thoiGianMo.getTime() || hienTaiMs > deThi.thoiGianDong.getTime() + bienDoTreMangMs) {
@@ -559,11 +531,7 @@ export const nopBaiThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: nopBaiThi
- * - Chức năng: Tiếp nhận bài nộp của thí sinh, kiểm tra nghiêm ngặt hạn giờ làm bài và khung giờ mở/đóng đề (từ chối trả 400 nếu vi phạm), chấm toàn bộ bài thi tại server và trả kết quả kèm giải thích đáp án.
- * - Kiến thức áp dụng: Server-side Grading, Deadline & Window Enforcement (HTTP 400), Ownership Authorization (HTTP 403), Async/Await, Mongoose save().
- */
+
 
 export const layLichSuThiCaNhan = bocBatLoiAsync(async (req, res) => {
   const { trang = 1, gioiHan = 10, deThi = '' } = req.query;
@@ -610,8 +578,3 @@ export const layLichSuThiCaNhan = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: layLichSuThiCaNhan
- * - Chức năng: Trả về lịch sử các lần thi của chính thí sinh đang đăng nhập kèm phân trang và sắp xếp mới nhất ở server (lược bỏ mảng chi tiết câu hỏi để giảm dung lượng payload).
- * - Kiến thức áp dụng: Mongoose Field Projection (-cauTrucDaTron -danhSachCauTraLoi), Nested Populate, Server-side Pagination (skip/limit), Promise.all.
- */
