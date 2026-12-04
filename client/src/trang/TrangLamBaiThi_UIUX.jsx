@@ -15,7 +15,7 @@ import {
   goiGhiNhanRoiTab,
   goiNopBaiThi,
 } from '../dich_vu_api/LuotThi_DichVuAPI.js';
-import { useCanhBaoRoiTab } from '../moc_tuy_chinh/useCanhBaoRoiTab_Hook.js';
+import { useCanhBaoRoiTab } from '../hook/useCanhBaoRoiTab_Hook.js';
 import { layThongBaoLoiAPI } from '../tien_ich/DinhDangDuLieu_Logic.js';
 import { DongHoDemNguoc } from '../thanh_phan/DongHoDemNguoc_UIUX.jsx';
 import { BangDieuHuongCauHoi } from '../thanh_phan/BangDieuHuongCauHoi_UIUX.jsx';
