@@ -172,8 +172,4 @@ export const TrangLichSuThi = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangLichSuThi (Student Exam History Page Component)
- * - Chức năng: Liệt kê toàn bộ lịch sử thi của thí sinh đang đăng nhập với phân trang server, cho phép vào làm tiếp lượt đang dở hoặc xem lại đáp án chi tiết các lượt đã nộp.
- * - Kiến thức áp dụng: Custom Hook (useGoiDuLieu), useState, useCallback, React Router Link tới Dynamic Routes, Server-side Pagination.
- */
+
