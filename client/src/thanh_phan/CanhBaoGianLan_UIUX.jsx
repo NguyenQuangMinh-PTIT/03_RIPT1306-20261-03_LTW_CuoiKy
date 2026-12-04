@@ -71,8 +71,4 @@ export const CanhBaoGianLan = ({
     </>
   );
 };
-/*
- * [GHI CHÚ HÀM]: CanhBaoGianLan (Anti-Cheat Tab-Switch Alert Component)
- * - Chức năng: Hiển thị thanh trạng thái và hộp thoại cảnh báo ngay khi thí sinh rời khỏi tab làm bài (kết hợp cùng custom hook useCanhBaoRoiTab).
- * - Kiến thức áp dụng: React Fragment (<>...</>), Accessibility (role="alertdialog", aria-modal), Props Destructuring.
- */
+
