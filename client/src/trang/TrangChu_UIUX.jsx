@@ -320,8 +320,4 @@ export const TrangChu = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangChu (LMS360-Inspired Multi-Section Home Page)
- * - Chức năng: Trang chủ gồm 3 phân khu chính trực quan (Thanh môn học nhanh, Hero & Vào thi bằng mã, Kỳ thi đang mở, và Dải KPI tổng quan vàng ấm).
- * - Kiến thức áp dụng: Composition các component LMS360 (ThanhMonHocNhanh, TieuDePhanMuc, TheDeThi), Custom Hook (useGoiDuLieu), CSS Hover Elevation, Context API & React Router.
- */
+
