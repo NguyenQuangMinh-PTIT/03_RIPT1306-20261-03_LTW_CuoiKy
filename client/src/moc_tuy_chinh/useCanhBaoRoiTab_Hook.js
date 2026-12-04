@@ -16,7 +16,6 @@ export const useCanhBaoRoiTab = ({ dangKichHoat, khiPhatHienRoiTab }) => {
     const xuLyThayDoiHienThi = () => {
       if (document.hidden) {
         const hienTai = Date.now();
-        // Chống ghi đúp sự kiện liên tiếp trong vòng 1.5 giây
         if (hienTai - mocThoiGianGanNhatRef.current > 1500) {
           mocThoiGianGanNhatRef.current = hienTai;
           thamChieuHamXuLy.current?.('Chuyển sang tab khác hoặc ẩn trình duyệt');
@@ -41,8 +40,4 @@ export const useCanhBaoRoiTab = ({ dangKichHoat, khiPhatHienRoiTab }) => {
     };
   }, [dangKichHoat]);
 };
-/*
- * [GHI CHÚ HÀM]: useCanhBaoRoiTab (Custom Hook)
- * - Chức năng: Theo dõi sự kiện thí sinh chuyển tab (visibilitychange) hoặc rời cửa sổ trình duyệt (blur) trong lúc thi và tự động gỡ bỏ listener khi nộp bài hoặc rời trang.
- * - Kiến thức áp dụng: Custom React Hook, Page Visibility API (document.hidden + visibilitychange), useRef giữ tham chiếu hàm mới nhất không gây đăng ký lại listener, useEffect cleanup (removeEventListener).
- */
+
