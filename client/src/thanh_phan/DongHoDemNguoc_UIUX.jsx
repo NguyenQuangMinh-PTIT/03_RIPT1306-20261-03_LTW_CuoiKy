@@ -26,7 +26,6 @@ export const DongHoDemNguoc = ({
   useEffect(() => {
     daGoiHetGioRef.current = false;
     setSoGiayConLai(tinhSoGiayConLai());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [thoiDiemHetHan, chenhLechThoiGianMs]);
 
   useEffect(() => {
@@ -78,8 +77,3 @@ export const DongHoDemNguoc = ({
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: DongHoDemNguoc (Server-Synced Countdown Timer Component)
- * - Chức năng: Tính ngược thời gian làm bài dựa trên mốc thoiDiemHetHan và độ lệch đồng hồ server (F5 không bao giờ reset giờ); đổi màu cảnh báo dưới 2 phút và tự động gọi nộp bài đúng 1 lần khi chạm 00:00.
- * - Kiến thức áp dụng: React useState, useEffect với cleanup function (clearInterval), useRef chống gọi trùng auto-submit, đồng bộ đồng hồ phía server.
- */
