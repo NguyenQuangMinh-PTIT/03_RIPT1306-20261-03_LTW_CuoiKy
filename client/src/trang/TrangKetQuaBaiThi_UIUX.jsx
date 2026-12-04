@@ -9,7 +9,7 @@ import {
   ArrowLeft,
   Info,
 } from 'lucide-react';
-import { useGoiDuLieu } from '../moc_tuy_chinh/useGoiDuLieu_Hook.js';
+import { useGoiDuLieu } from '../hook/useGoiDuLieu_Hook.js';
 import { goiLayChiTietLuotThi } from '../dich_vu_api/LuotThi_DichVuAPI.js';
 import {
   dinhDangNgayGioVN,
