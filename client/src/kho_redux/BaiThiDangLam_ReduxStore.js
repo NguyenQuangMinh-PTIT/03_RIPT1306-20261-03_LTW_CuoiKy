@@ -3,11 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const TIEN_TO_NHAP_CUC_BO = 'examhub_nhap_bai_thi_';
 
 export const taoKhoaNhapCucBo = (luotThiId) => `${TIEN_TO_NHAP_CUC_BO}${luotThiId}`;
-/*
- * [GHI CHÚ HÀM]: taoKhoaNhapCucBo
- * - Chức năng: Sinh khóa lưu nháp riêng biệt trong localStorage cho từng lượt thi để tránh ghi đè giữa các đề thi khác nhau.
- * - Kiến thức áp dụng: ES6 Arrow Function, Template String.
- */
+
 
 const docNhapTuLocalStorage = (luotThiId) => {
   if (!luotThiId) return null;
@@ -18,39 +14,26 @@ const docNhapTuLocalStorage = (luotThiId) => {
     return null;
   }
 };
-/*
- * [GHI CHÚ HÀM]: docNhapTuLocalStorage
- * - Chức năng: Khôi phục danh sách đáp án đã chọn và các câu đánh dấu xem lại từ localStorage khi thí sinh tải lại trang (F5).
- * - Kiến thức áp dụng: Web Storage API (localStorage), JSON.parse an toàn.
- */
+
 
 const ghiNhapVaoLocalStorage = (luotThiId, duLieuNhap) => {
   if (!luotThiId) return;
   try {
     window.localStorage.setItem(taoKhoaNhapCucBo(luotThiId), JSON.stringify(duLieuNhap));
   } catch {
-    // Bỏ qua nếu trình duyệt chặn localStorage
+
   }
 };
-/*
- * [GHI CHÚ HÀM]: ghiNhapVaoLocalStorage
- * - Chức năng: Tự động lưu bản nháp bài làm (đáp án đã chọn, câu xem lại, vị trí câu hiện tại) vào localStorage ngay sau mỗi thao tác chọn.
- * - Kiến thức áp dụng: Web Storage API (localStorage), JSON.stringify.
- */
+
 
 export const xoaNhapTrongLocalStorage = (luotThiId) => {
   if (!luotThiId) return;
   try {
     window.localStorage.removeItem(taoKhoaNhapCucBo(luotThiId));
   } catch {
-    // Bỏ qua lỗi lưu trữ
+
   }
 };
-/*
- * [GHI CHÚ HÀM]: xoaNhapTrongLocalStorage
- * - Chức năng: Dọn dẹp bản nháp cục bộ trong localStorage sau khi thí sinh nộp bài thành công.
- * - Kiến thức áp dụng: Web Storage API (removeItem), quản lý vòng đời dữ liệu nháp.
- */
 
 const trangThaiKhoiTao = {
   luotThiId: null,
@@ -94,7 +77,7 @@ const latCatBaiThiDangLam = createSlice({
         const dapAnServer = Array.isArray(cauHoi.dapAnDaChon) ? cauHoi.dapAnDaChon : [];
         const dapAnLocal = nhapCucBo?.dapAnDaChonTheoCau?.[idStr];
 
-        // Ưu tiên bản nháp local mới nhất nếu có chọn đáp án, ngược lại dùng dữ liệu từ server
+
         const tapIdHopLe = new Set(cauHoi.danhSachDapAn.map((d) => d._id));
         const dapAnHopNhat =
           Array.isArray(dapAnLocal) && dapAnLocal.length > 0
@@ -232,11 +215,7 @@ const latCatBaiThiDangLam = createSlice({
     },
   },
 });
-/*
- * [GHI CHÚ HÀM]: latCatBaiThiDangLam (Redux Toolkit createSlice)
- * - Chức năng: Quản lý toàn bộ trạng thái nghiệp vụ bài thi đang làm (câu hỏi, đáp án chọn 1/nhiều, đánh dấu xem lại, vị trí câu, đồng bộ nháp localStorage + server và số lần rời tab) theo phong cách bất biến không đột biến trực tiếp state.
- * - Kiến thức áp dụng: Redux Toolkit createSlice, Immutable State Updates (ES6 Spread/Filter), đồng bộ bền vững localStorage chống mất bài khi F5.
- */
+
 
 export const {
   khoiTaoPhienThi,
@@ -254,10 +233,6 @@ export const chuyenDoiPayloadTraLoi = (danhSachCauHoi, dapAnDaChonTheoCau, cauDa
     dapAnDaChon: dapAnDaChonTheoCau[cauHoi._id] || [],
     danhDauXemLai: Boolean(cauDanhDauXemLai[cauHoi._id]),
   }));
-/*
- * [GHI CHÚ HÀM]: chuyenDoiPayloadTraLoi
- * - Chức năng: Chuyển cấu trúc Map/Object trong Redux store thành mảng danhSachCauTraLoi đúng chuẩn schema Backend để lưu nháp hoặc nộp bài.
- * - Kiến thức áp dụng: Pure Selector Helper, Array.prototype.map, tách biệt định dạng UI state và API DTO.
- */
+
 
 export default latCatBaiThiDangLam.reducer;
