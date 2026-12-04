@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { Plus, Upload, Pencil, Trash2, Search, CheckCircle2 } from 'lucide-react';
-import { useChongRungTimKiem } from '../moc_tuy_chinh/useChongRungTimKiem_Hook.js';
-import { useGoiDuLieu } from '../moc_tuy_chinh/useGoiDuLieu_Hook.js';
+import { useChongRungTimKiem } from '../hook/useChongRungTimKiem_Hook.js';
+import { useGoiDuLieu } from '../hook/useGoiDuLieu_Hook.js';
 import { goiLayDanhSachMonHoc } from '../dich_vu_api/MonHoc_DichVuAPI.js';
 import {
   goiLayDanhSachCauHoi,
