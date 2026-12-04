@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useCallback, useMemo } from 'react';
-import { useLuuTruCucBo } from '../moc_tuy_chinh/useLuuTruCucBo_Hook.js';
+import { useLuuTruCucBo } from '../hook/useLuuTruCucBo_Hook.js';
 
 const NguCanhGiaoDienSangToi = createContext(null);
 
