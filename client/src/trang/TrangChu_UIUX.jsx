@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useXacThuc } from '../ngu_canh/XacThuc_Context.jsx';
-import { useGoiDuLieu } from '../moc_tuy_chinh/useGoiDuLieu_Hook.js';
+import { useGoiDuLieu } from '../hook/useGoiDuLieu_Hook.js';
 import { goiLayDanhSachMonHoc } from '../dich_vu_api/MonHoc_DichVuAPI.js';
 import { goiLayDanhSachDeThi } from '../dich_vu_api/DeThi_DichVuAPI.js';
 import { goiBatDauHoacTiepTucThi } from '../dich_vu_api/LuotThi_DichVuAPI.js';
