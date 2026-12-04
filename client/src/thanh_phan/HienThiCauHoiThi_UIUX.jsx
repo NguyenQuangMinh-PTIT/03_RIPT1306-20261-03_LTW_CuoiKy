@@ -150,8 +150,3 @@ export const HienThiCauHoiThi = () => {
     </section>
   );
 };
-/*
- * [GHI CHÚ HÀM]: HienThiCauHoiThi (Redux-Connected Question Display Component)
- * - Chức năng: Hiển thị câu hỏi hiện tại cùng các phương án đã trộn (tự động render radio cho câu 1 đáp án hoặc checkbox cho câu nhiều đáp án), nút đánh dấu xem lại và điều hướng Trước/Sau.
- * - Kiến thức áp dụng: Redux Toolkit (useSelector, useDispatch), HTML ngữ nghĩa (<section>, <fieldset>, <legend>, <label htmlFor>), Stable List Key (_id).
- */
