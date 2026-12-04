@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@keyframes moMenuMem {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer components {
+  /* Khối phân vùng tách biệt rõ ràng từng khu vực trên trang */
+  .khoi-phan-vung {
+    @apply rounded-2xl border border-[#d9e4ee] bg-white p-5 shadow-theNhe transition-all duration-300 dark:border-slate-800 dark:bg-slate-900 sm:p-6;
+  }
+
+  .khoi-phan-vung-tuong-tac {
+    @apply khoi-phan-vung hover:-translate-y-1 hover:border-[#2f88b8]/70 hover:shadow-theNoi dark:hover:border-sky-500/50 dark:hover:shadow-theNoiToi;
+  }
+
+  /* Hiệu ứng nổi bật khi di chuột vào từng thẻ (phong cách LMS360) */
+  .the-noi-len {
+    @apply transition-all duration-300 ease-out will-change-transform hover:-translate-y-2 hover:border-[#2f88b8] hover:shadow-theNoi dark:hover:border-sky-400/70 dark:hover:shadow-theNoiToi;
+  }
+
+  /* Nút viên thuốc màu cam nổi bật phong cách EdTech */
+  .nut-cam-noi {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#f7941d] to-[#f59e0b] px-4 py-2 text-xs font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-[#e68310] hover:to-[#e08900] hover:shadow-lg;
+  }
+}
+
+@layer utilities {
+  .hieu-ung-mo-menu {
+    animation: moMenuMem 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .thanh-cuon-dep::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .thanh-cuon-dep::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgba(148, 163, 184, 0.5);
+  }
+}
