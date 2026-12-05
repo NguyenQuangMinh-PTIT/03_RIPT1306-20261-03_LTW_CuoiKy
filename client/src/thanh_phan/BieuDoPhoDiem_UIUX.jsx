@@ -10,13 +10,13 @@ import {
 } from 'recharts';
 
 const BANG_MAU_PHO_DIEM = [
-  '#f43f5e', // 0 - 2
-  '#fb7185', // 2 - 4
-  '#f59e0b', // 4 - 5
-  '#38bdf8', // 5 - 6.5
-  '#6366f1', // 6.5 - 8
-  '#10b981', // 8 - 9
-  '#059669', // 9 - 10
+  '#f43f5e',
+  '#fb7185',
+  '#f59e0b',
+  '#38bdf8',
+  '#6366f1',
+  '#10b981',
+  '#059669',
 ];
 
 const ChuThichBieuDo = ({ active, payload, label }) => {
@@ -35,11 +35,6 @@ const ChuThichBieuDo = ({ active, payload, label }) => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: ChuThichBieuDo (Custom Recharts Tooltip)
- * - Chức năng: Hiển thị thông tin chi tiết khoảng điểm, số lượng bài thi và tỷ lệ phần trăm khi di chuột vào từng cột trên biểu đồ phổ điểm.
- * - Kiến thức áp dụng: Recharts Custom Tooltip Component, ES6 Props Destructuring.
- */
 
 export const BieuDoPhoDiem = ({ duLieuPhoDiem = [] }) => {
   const tongLuot = duLieuPhoDiem.reduce((tong, muc) => tong + (muc.soLuong || 0), 0);
@@ -101,8 +96,3 @@ export const BieuDoPhoDiem = ({ duLieuPhoDiem = [] }) => {
     </section>
   );
 };
-/*
- * [GHI CHÚ HÀM]: BieuDoPhoDiem (Score Distribution Histogram Component)
- * - Chức năng: Vẽ biểu đồ cột tương tác thể hiện phân bố phổ điểm của đề thi từ dữ liệu MongoDB Aggregation Pipeline ($facet + $switch + $group).
- * - Kiến thức áp dụng: Thư viện Recharts (ResponsiveContainer, BarChart, Bar, Cell, Tooltip), Array.prototype.reduce, Stable List Key (maKhoang).
- */

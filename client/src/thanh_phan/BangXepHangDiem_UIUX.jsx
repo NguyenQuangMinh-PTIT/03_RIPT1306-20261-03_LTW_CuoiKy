@@ -174,8 +174,3 @@ export const BangXepHangDiem = ({
     </section>
   );
 };
-/*
- * [GHI CHÚ HÀM]: BangXepHangDiem (Server-Sorted & Paginated Leaderboard Component)
- * - Chức năng: Hiển thị bảng điểm thí sinh của đề thi có tìm kiếm, sắp xếp theo 5 cột trên server, đánh dấu cảnh báo số lần rời tab và liên kết xem chi tiết từng bài làm.
- * - Kiến thức áp dụng: Semantic Table HTML, React Router Link tới Dynamic Route (/ket-qua/:luotThiId), Controlled Search Input, Server-side Sort & Pagination UI.
- */

@@ -96,7 +96,6 @@ export const FormTaoDeThi = ({
     }
   }, [dangMo, deThiDangSua, danhSachMonHoc]);
 
-  // Tải danh sách câu hỏi và thống kê độ khó sẵn có mỗi khi đổi môn học
   useEffect(() => {
     if (!dangMo || !monHoc) return undefined;
     let conHieuLuc = true;
@@ -342,7 +341,6 @@ export const FormTaoDeThi = ({
             goiY="Ghi chú nội dung ôn tập hoặc quy chế phòng thi..."
           />
 
-          {/* Chọn chế độ sinh đề */}
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -477,7 +475,6 @@ export const FormTaoDeThi = ({
             )}
           </div>
 
-          {/* Tùy chọn nâng cao */}
           <div className="grid gap-2.5 sm:grid-cols-2">
             {[
               { id: 'opt-tron-cau', nhan: 'Trộn ngẫu nhiên thứ tự câu hỏi mỗi thí sinh', giaTri: tronCauHoi, doi: setTronCauHoi },
@@ -515,8 +512,3 @@ export const FormTaoDeThi = ({
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: FormTaoDeThi (Controlled Exam Creator/Editor Modal Component)
- * - Chức năng: Biểu mẫu tạo và sửa đề thi hỗ trợ đầy đủ 2 chế độ: chọn tay từng câu hỏi hoặc bốc ngẫu nhiên N câu theo cơ cấu Dễ/Trung bình/Khó, tự động nạp số lượng sẵn có theo môn.
- * - Kiến thức áp dụng: Controlled Form Validation, React useEffect (nạp ngân hàng theo môn có cờ unmount cleanup), useMemo lọc nhanh câu hỏi, Promise.all, Immutable State Updates.
- */
