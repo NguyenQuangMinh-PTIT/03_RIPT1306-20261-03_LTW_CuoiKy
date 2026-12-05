@@ -159,7 +159,7 @@ export const yeuCauDatLaiMatKhau = bocBatLoiAsync(async (req, res) => {
 
   if (
     nguoiDung.hanOTPDatLaiMatKhau &&
-    nguoiDung.hanOTPDatLaiMatKhau.getTime() - Date.now() > 9.5 * 60 * 1000
+    nguoiDung.hanOTPDatLaiMatKhau.getTime() - Date.now() > 1.5 * 60 * 1000
   ) {
     throw new LoiUngDung(
       'Mã OTP vừa được gửi. Vui lòng đợi 30 giây trước khi yêu cầu gửi lại',
@@ -170,7 +170,7 @@ export const yeuCauDatLaiMatKhau = bocBatLoiAsync(async (req, res) => {
 
   const maOTP = taoMaOTP6ChuSo();
   nguoiDung.maOTPDatLaiMatKhau = bamMaOTP(maOTP);
-  nguoiDung.hanOTPDatLaiMatKhau = new Date(Date.now() + 10 * 60 * 1000);
+  nguoiDung.hanOTPDatLaiMatKhau = new Date(Date.now() + 2 * 60 * 1000);
   nguoiDung.soLanNhapSaiOTP = 0;
   await nguoiDung.save({ validateBeforeSave: false });
 
@@ -187,7 +187,7 @@ export const yeuCauDatLaiMatKhau = bocBatLoiAsync(async (req, res) => {
       : 'Chế độ phát triển (chưa cấu hình SMTP): Mã OTP 6 chữ số đã được in trong cửa sổ Terminal của Server!',
     duLieu: {
       daGuiEmailThat,
-      thoiGianHieuLucPhut: 10,
+      thoiGianHieuLucPhut: 2,
     },
   });
 });
@@ -225,7 +225,7 @@ export const xacNhanDatLaiMatKhau = bocBatLoiAsync(async (req, res) => {
     nguoiDung.soLanNhapSaiOTP = 0;
     await nguoiDung.save({ validateBeforeSave: false });
     throw new LoiUngDung(
-      'Mã OTP đã hết hạn (quá 10 phút). Vui lòng yêu cầu gửi mã mới',
+      'Mã OTP đã hết hạn (quá 2 phút). Vui lòng yêu cầu gửi mã mới',
       400,
       'OTP_DA_HET_HAN'
     );
