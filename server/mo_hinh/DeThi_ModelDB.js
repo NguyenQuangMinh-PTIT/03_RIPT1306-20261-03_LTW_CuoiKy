@@ -127,11 +127,6 @@ const luocDoDeThi = new mongoose.Schema(
     collection: 'dethis',
   }
 );
-/*
- * [GHI CHÚ HÀM]: kiemTraCoItNhatMotCauHoi & kiemTraThoiGianDongSauThoiGianMo (Mongoose custom validators)
- * - Chức năng: Đảm bảo đề thi luôn có ít nhất 1 câu hỏi hợp lệ và mốc thời gian đóng đề phải lớn hơn mốc thời gian mở đề.
- * - Kiến thức áp dụng: Mongoose Schema Validation, ObjectId Reference (ref: 'CauHoi', 'MonHoc', 'NguoiDung'), Embedded Subdocument (coCauDoKho).
- */
 
 luocDoDeThi.methods.layTrangThaiThoiGian = function layTrangThaiThoiGian(thoiDiemHienTai = new Date()) {
   if (!this.kichHoat) {
@@ -145,10 +140,5 @@ luocDoDeThi.methods.layTrangThaiThoiGian = function layTrangThaiThoiGian(thoiDie
   }
   return 'dang_mo';
 };
-/*
- * [GHI CHÚ HÀM]: layTrangThaiThoiGian (Mongoose instance method)
- * - Chức năng: Tính toán trạng thái hiện hành của kỳ thi (dang_mo, sap_mo, da_dong, tam_an) dựa trên đồng hồ máy chủ.
- * - Kiến thức áp dụng: Mongoose Schema Methods, ES6 Default Parameter, so sánh đối tượng Date theo thời gian server.
- */
 
 export const DeThi = mongoose.model('DeThi', luocDoDeThi);
