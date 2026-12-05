@@ -33,11 +33,6 @@ export const NhaCungCapGiaoDienSangToi = ({ children }) => {
     </NguCanhGiaoDienSangToi.Provider>
   );
 };
-/*
- * [GHI CHÚ HÀM]: NhaCungCapGiaoDienSangToi (Context Provider)
- * - Chức năng: Quản lý chế độ Sáng/Tối (Light/Dark mode) toàn cục qua Context API, gắn lớp .dark lên thẻ <html> cho Tailwind CSS và lưu bền vững vào localStorage.
- * - Kiến thức áp dụng: React Context API (createContext/Provider), Custom Hook (useLuuTruCucBo), useEffect, useCallback, useMemo chống re-render thừa.
- */
 
 export const useGiaoDienSangToi = () => {
   const nguCanh = useContext(NguCanhGiaoDienSangToi);
@@ -46,8 +41,3 @@ export const useGiaoDienSangToi = () => {
   }
   return nguCanh;
 };
-/*
- * [GHI CHÚ HÀM]: useGiaoDienSangToi (Context Hook)
- * - Chức năng: Hook tiện ích truy cập nhanh trạng thái cheDoToi và hàm chuyenDoiGiaoDien ở mọi component.
- * - Kiến thức áp dụng: React useContext, kiểm tra ràng buộc phạm vi Provider.
- */

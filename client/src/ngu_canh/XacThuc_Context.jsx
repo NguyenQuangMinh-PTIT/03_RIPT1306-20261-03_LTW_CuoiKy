@@ -19,11 +19,6 @@ const docNguoiDungTuBoNho = () => {
     return null;
   }
 };
-/*
- * [GHI CHÚ HÀM]: docNguoiDungTuBoNho
- * - Chức năng: Khôi phục nhanh đối tượng thông tin người dùng từ localStorage khi tải lại trang để tránh nháy giao diện đăng nhập.
- * - Kiến thức áp dụng: Web Storage API (localStorage), JSON.parse bọc try/catch an toàn.
- */
 
 export const NhaCungCapXacThuc = ({ children }) => {
   const [nguoiDung, setNguoiDung] = useState(docNguoiDungTuBoNho);
@@ -48,7 +43,6 @@ export const NhaCungCapXacThuc = ({ children }) => {
     setNguoiDung(null);
   }, []);
 
-  // Xác minh lại JWT với server khi tải ứng dụng và lắng nghe sự kiện hết phiên từ Axios Interceptor
   useEffect(() => {
     let conHieuLuc = true;
 
@@ -140,11 +134,6 @@ export const NhaCungCapXacThuc = ({ children }) => {
     </NguCanhXacThuc.Provider>
   );
 };
-/*
- * [GHI CHÚ HÀM]: NhaCungCapXacThuc (Context Provider)
- * - Chức năng: Quản lý trạng thái đăng nhập, JWT token và thông tin người dùng hiện tại dùng chung toàn cục; tự động xác minh token với /api/auth/me và lắng nghe sự kiện hết hạn phiên.
- * - Kiến thức áp dụng: React Context API, useState, useEffect có cleanup (removeEventListener + cờ unmount), useCallback, useMemo, Async/Await.
- */
 
 export const useXacThuc = () => {
   const nguCanh = useContext(NguCanhXacThuc);
@@ -153,8 +142,3 @@ export const useXacThuc = () => {
   }
   return nguCanh;
 };
-/*
- * [GHI CHÚ HÀM]: useXacThuc (Context Hook)
- * - Chức năng: Hook truy cập trạng thái xác thực và các hàm dangNhap, dangKy, dangXuat ở mọi trang/component.
- * - Kiến thức áp dụng: React useContext, kiểm tra an toàn Provider.
- */
