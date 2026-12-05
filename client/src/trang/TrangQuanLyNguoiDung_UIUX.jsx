@@ -183,7 +183,6 @@ export const TrangQuanLyNguoiDung = () => {
           }
         />
 
-        {/* Bộ lọc người dùng */}
         <div className="grid gap-3 sm:grid-cols-12">
         <div className="relative sm:col-span-6">
           <label htmlFor="tim-nguoi-dung" className="sr-only">Tìm người dùng</label>
@@ -356,7 +355,6 @@ export const TrangQuanLyNguoiDung = () => {
         )}
       </section>
 
-      {/* Modal thêm / sửa tài khoản */}
       {moForm && (
         <div
           role="dialog"
@@ -470,8 +468,3 @@ export const TrangQuanLyNguoiDung = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangQuanLyNguoiDung (Admin User Management Page)
- * - Chức năng: Trang quản trị người dùng dành riêng cho Admin hỗ trợ tìm kiếm debounce, lọc vai trò/trạng thái, phân trang server, tạo/sửa phân quyền, đặt lại mật khẩu và khóa/mở khóa 1 chạm.
- * - Kiến thức áp dụng: Custom Hooks (useChongRungTimKiem, useGoiDuLieu), Controlled Modal Form Validation, RESTful CRUD (GET/POST/PUT/PATCH/DELETE), RBAC phía Admin.
- */

@@ -231,7 +231,6 @@ export const TrangQuanLyMonHoc = () => {
         </>
       )}
 
-      {/* Modal thêm / sửa môn học */}
       {moForm && (
         <div
           role="dialog"
@@ -324,8 +323,3 @@ export const TrangQuanLyMonHoc = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangQuanLyMonHoc (Admin Subject Management Page)
- * - Chức năng: Trang quản trị danh mục môn học dành cho Admin hỗ trợ CRUD đầy đủ, hiển thị số câu hỏi và số đề thi tổng hợp theo từng môn và tìm kiếm debounce.
- * - Kiến thức áp dụng: Custom Hooks (useChongRungTimKiem, useGoiDuLieu), Controlled Form Validation, Semantic Cards (<article>), Server-side Pagination.
- */

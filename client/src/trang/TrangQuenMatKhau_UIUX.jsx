@@ -24,7 +24,6 @@ export const TrangQuenMatKhau = () => {
   const [dangXuLy, setDangXuLy] = useState(false);
   const [demNguocGuiLai, setDemNguocGuiLai] = useState(0);
 
-  // Bộ đếm ngược 30 giây chờ gửi lại mã OTP (có cleanup clearInterval)
   useEffect(() => {
     if (demNguocGuiLai <= 0) return undefined;
     const maHenGio = window.setInterval(() => {
@@ -232,8 +231,3 @@ export const TrangQuenMatKhau = () => {
     </section>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangQuenMatKhau (2-Step Email OTP Password Recovery Page)
- * - Chức năng: Luồng khôi phục mật khẩu 2 bước gồm gửi mã xác minh OTP 6 chữ số tới email thật và xác thực OTP để đặt lại mật khẩu mới (hỗ trợ đếm ngược gửi lại và nút hiện/ẩn mật khẩu).
- * - Kiến thức áp dụng: Controlled Multi-step Form, React useState, useEffect với cleanup (clearInterval cho bộ đếm gửi lại mã), React Router useNavigate, Async/Await.
- */
