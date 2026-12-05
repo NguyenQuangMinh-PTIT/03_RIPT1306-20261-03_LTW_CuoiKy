@@ -9,11 +9,6 @@ const trichXuatTokenTuHeader = (req) => {
   }
   return tieuDeAuth.slice(7).trim() || null;
 };
-/*
- * [GHI CHÚ HÀM]: trichXuatTokenTuHeader
- * - Chức năng: Tách chuỗi JWT từ HTTP Header Authorization theo chuẩn Bearer Token.
- * - Kiến thức áp dụng: Express req.headers, String.prototype.startsWith/slice, chuẩn xác thực Bearer Authentication.
- */
 
 export const xacThucNguoiDung = bocBatLoiAsync(async (req, _res, next) => {
   const chuoiToken = trichXuatTokenTuHeader(req);
@@ -56,11 +51,6 @@ export const xacThucNguoiDung = bocBatLoiAsync(async (req, _res, next) => {
   req.nguoiDung = nguoiDung;
   next();
 });
-/*
- * [GHI CHÚ HÀM]: xacThucNguoiDung
- * - Chức năng: Middleware kiểm tra JWT trên mỗi request bảo vệ, truy vấn kiểm tra tài khoản còn tồn tại và chưa bị khóa, sau đó gắn req.nguoiDung cho các bước sau.
- * - Kiến thức áp dụng: Express Middleware, JWT Verification, Mongoose findById().select('-matKhau'), HTTP 401/403, Async/Await.
- */
 
 export const xacThucTuyChon = bocBatLoiAsync(async (req, _res, next) => {
   const chuoiToken = trichXuatTokenTuHeader(req);
@@ -79,11 +69,6 @@ export const xacThucTuyChon = bocBatLoiAsync(async (req, _res, next) => {
 
   return next();
 });
-/*
- * [GHI CHÚ HÀM]: xacThucTuyChon
- * - Chức năng: Middleware đọc thông tin người dùng nếu có gửi kèm JWT hợp lệ mà không chặn khách chưa đăng nhập (dùng cho danh sách kỳ thi công khai kèm số lần đã thi).
- * - Kiến thức áp dụng: Express Middleware, Optional Authentication, Try/Catch an toàn.
- */
 
 export const phanQuyenVaiTro = (...cacVaiTroDuocPhep) => (req, _res, next) => {
   if (!req.nguoiDung) {
@@ -104,8 +89,3 @@ export const phanQuyenVaiTro = (...cacVaiTroDuocPhep) => (req, _res, next) => {
 
   return next();
 };
-/*
- * [GHI CHÚ HÀM]: phanQuyenVaiTro
- * - Chức năng: Middleware phân quyền chặt chẽ ở tầng API server theo danh sách vai trò cho phép (thi_sinh, giang_vien, admin), trả về 403 Forbidden nếu gọi trái phép.
- * - Kiến thức áp dụng: ES6 Rest Parameters (...cacVaiTroDuocPhep), Closure / Curried Middleware, Role-Based Access Control (RBAC), HTTP 403.
- */
