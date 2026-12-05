@@ -15,22 +15,77 @@ export const bamMaOTP = (maOTP) => {
 };
 
 export const guiEmailMaOTPDatLaiMatKhau = async ({ emailNhan, hoTen, maOTP }) => {
+  const emailjsServiceId = process.env.EMAILJS_SERVICE_ID;
+  const emailjsTemplateId = process.env.EMAILJS_TEMPLATE_ID;
+  const emailjsPublicKey = process.env.EMAILJS_PUBLIC_KEY;
+  const emailjsPrivateKey = process.env.EMAILJS_PRIVATE_KEY;
+
+  const coCauHinhEmailJS = Boolean(
+    emailjsServiceId && emailjsTemplateId && emailjsPublicKey && emailjsPrivateKey
+  );
+
+  // 1. Ưu tiên gửi qua EmailJS HTTPS API (chạy mượt trên Render Free, không bị chặn cổng)
+  if (coCauHinhEmailJS) {
+    try {
+      const thoiGianHetHan = new Date(Date.now() + 10 * 60 * 1000).toLocaleTimeString('vi-VN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Asia/Ho_Chi_Minh',
+      });
+
+      const phanHoi = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          service_id: emailjsServiceId,
+          template_id: emailjsTemplateId,
+          user_id: emailjsPublicKey,
+          accessToken: emailjsPrivateKey,
+          template_params: {
+            to_email: emailNhan,
+            to_name: hoTen,
+            otp_code: maOTP,
+            passcode: maOTP,
+            time: thoiGianHetHan,
+          },
+        }),
+      });
+
+      if (!phanHoi.ok) {
+        const chiTiet = await phanHoi.text();
+        console.error('[EmailJS Error]:', phanHoi.status, chiTiet);
+        throw new Error(chiTiet);
+      }
+
+      return { daGuiEmailThat: true };
+    } catch (loiEmailJS) {
+      console.error('[EmailJS Exception]:', loiEmailJS.message);
+      throw new LoiUngDung(
+        'Không thể gửi email xác minh qua EmailJS. Vui lòng kiểm tra lại cấu hình EMAILJS trên Render.',
+        500,
+        'LOI_GUI_EMAIL_EMAILJS'
+      );
+    }
+  }
+
+  // 2. Fallback về SMTP (dùng khi chạy ở máy local)
   const coCauHinhSMTP = Boolean(bienMoiTruong.smtpUser && bienMoiTruong.smtpPass);
 
   if (!coCauHinhSMTP) {
     if (bienMoiTruong.moiTruong === 'production') {
       throw new LoiUngDung(
-        'Máy chủ chưa cấu hình dịch vụ gửi email (SMTP_USER / SMTP_PASS)',
+        'Máy chủ chưa cấu hình dịch vụ gửi email (EMAILJS hoặc SMTP)',
         500,
-        'CHUA_CAU_HINH_SMTP'
+        'CHUA_CAU_HINH_EMAIL'
       );
     }
 
     console.log('\n==============================================================');
-    console.log(`[CHẾ ĐỘ DEV — CHƯA ĐIỀN SMTP_USER/SMTP_PASS TRONG server/.env]`);
+    console.log(`[CHẾ ĐỘ DEV — CHƯA ĐIỀN CẤU HÌNH EMAIL TRONG server/.env]`);
     console.log(`Email nhận : ${emailNhan} (${hoTen})`);
     console.log(`Mã OTP     : ${maOTP} (Hiệu lực 10 phút)`);
-    console.log('=> Điền SMTP_USER + SMTP_PASS (Gmail App Password) để gửi email thật!');
     console.log('==============================================================\n');
 
     return { daGuiEmailThat: false };
@@ -76,7 +131,7 @@ export const guiEmailMaOTPDatLaiMatKhau = async ({ emailNhan, hoTen, maOTP }) =>
   } catch (loiGuiMail) {
     console.error('[SMTP Error]:', loiGuiMail.message);
     throw new LoiUngDung(
-      'Không thể gửi email xác minh. Vui lòng kiểm tra cấu hình SMTP_USER và SMTP_PASS (Gmail App Password 16 ký tự) trong server/.env',
+      'Không thể gửi email xác minh. Vui lòng kiểm tra cấu hình gửi email.',
       500,
       'LOI_GUI_EMAIL_SMTP'
     );
