@@ -105,7 +105,6 @@ export const TrangThongKeDeThi = () => {
         </p>
       </div>
 
-      {/* 4 Thẻ KPI tổng quan từ Aggregation Pipeline */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <TheThongKe
           tieuDe="Điểm trung bình"
@@ -139,10 +138,8 @@ export const TrangThongKeDeThi = () => {
         />
       </div>
 
-      {/* Biểu đồ cột phổ điểm trực quan (Recharts) */}
       <BieuDoPhoDiem duLieuPhoDiem={phoDiem} />
 
-      {/* Bảng xếp hạng & điểm chi tiết (phân trang + sắp xếp ở server) */}
       <BangXepHangDiem
         danhSach={duLieuBangDiem.danhSach}
         phanTrang={duLieuBangDiem.phanTrang}
@@ -161,8 +158,3 @@ export const TrangThongKeDeThi = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangThongKeDeThi (Lecturer Exam Analytics & Leaderboard Page)
- * - Chức năng: Hiển thị điểm trung bình, tỷ lệ đạt, biểu đồ cột phổ điểm (Recharts) và bảng xếp hạng thí sinh có phân trang & sắp xếp nhiều cột trên server từ MongoDB Aggregation Pipeline.
- * - Kiến thức áp dụng: React Router Dynamic Route (useParams :deThiId), Custom Hooks (useGoiDuLieu, useChongRungTimKiem), Composition các component BieuDoPhoDiem & BangXepHangDiem.
- */
