@@ -85,20 +85,10 @@ luocDoNguoiDung.pre('save', async function maHoaMatKhauTruocKhiLuu(next) {
   this.matKhau = await bcrypt.hash(this.matKhau, chuoiMuoi);
   return next();
 });
-/*
- * [GHI CHÚ HÀM]: maHoaMatKhauTruocKhiLuu (Mongoose pre-save hook)
- * - Chức năng: Tự động băm mật khẩu người dùng bằng thuật toán bcrypt trước khi lưu vào MongoDB nếu trường matKhau bị thay đổi.
- * - Kiến thức áp dụng: Mongoose Middleware pre('save'), bcrypt (genSalt & hash), Async/Await, bảo mật lưu trữ mật khẩu không dạng thuần (plaintext).
- */
 
 luocDoNguoiDung.methods.kiemTraMatKhau = async function kiemTraMatKhau(matKhauNhapVao) {
   return bcrypt.compare(matKhauNhapVao, this.matKhau);
 };
-/*
- * [GHI CHÚ HÀM]: kiemTraMatKhau (Mongoose instance method)
- * - Chức năng: So sánh mật khẩu người dùng nhập lúc đăng nhập hoặc đổi mật khẩu với chuỗi mật khẩu đã băm lưu trong CSDL.
- * - Kiến thức áp dụng: Mongoose Schema Methods, bcrypt.compare, Async/Await, xác thực mật khẩu an toàn chống timing attack.
- */
 
 luocDoNguoiDung.methods.xuatThongTinCongKhai = function xuatThongTinCongKhai() {
   return {
@@ -113,10 +103,5 @@ luocDoNguoiDung.methods.xuatThongTinCongKhai = function xuatThongTinCongKhai() {
     updatedAt: this.updatedAt,
   };
 };
-/*
- * [GHI CHÚ HÀM]: xuatThongTinCongKhai (Mongoose instance method)
- * - Chức năng: Trả về đối tượng thông tin người dùng an toàn cho API response, loại bỏ hoàn toàn trường mật khẩu và dữ liệu nội bộ.
- * - Kiến thức áp dụng: Mongoose Schema Methods, nguyên tắc bảo mật không trả trường nhạy cảm ra client.
- */
 
 export const NguoiDung = mongoose.model('NguoiDung', luocDoNguoiDung);
