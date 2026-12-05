@@ -127,11 +127,6 @@ export const thongKeTongQuanVaPhoDiemDeThi = async (deThiId, diemDat = 5) => {
     phoDiem: phoDiemDayDu,
   };
 };
-/*
- * [GHI CHÚ HÀM]: thongKeTongQuanVaPhoDiemDeThi
- * - Chức năng: Tính điểm trung bình, điểm cao nhất/thấp nhất, tỷ lệ đạt và phân bổ phổ điểm theo 7 khoảng điểm (0-2 đến 9-10) cho một đề thi bằng 1 truy vấn MongoDB Aggregation Pipeline duy nhất.
- * - Kiến thức áp dụng: MongoDB Aggregation Pipeline ($match, $facet, $group, $avg, $max, $min, $sum, $cond, $addToSet, $addFields, $switch, $project, $round), ES6 Map & Spread Operator.
- */
 
 export const layBangXepHangVaBangDiemDeThi = async ({
   deThiId,
@@ -240,8 +235,3 @@ export const layBangXepHangVaBangDiemDeThi = async ({
     },
   };
 };
-/*
- * [GHI CHÚ HÀM]: layBangXepHangVaBangDiemDeThi
- * - Chức năng: Truy xuất bảng điểm và bảng xếp hạng thí sinh theo từng đề thi có tìm kiếm theo tên/email/MSSV, sắp xếp đa cột và phân trang hoàn toàn trên server.
- * - Kiến thức áp dụng: MongoDB Aggregation Pipeline ($match, $lookup, $unwind, $regex/$or, $sort, $facet, $skip, $limit, $count, $project), ES6 Destructuring & Spread Operator.
- */
