@@ -40,10 +40,8 @@ export const useGoiDuLieu = (hamGoiAPI, danhSachPhuThuoc = [], { tuDongGoi = tru
     if (!tuDongGoi) return undefined;
     taiLai();
     return () => {
-      // Vô hiệu hóa kết quả trả về muộn khi component unmount hoặc phụ thuộc thay đổi
       phienGoiRef.current += 1;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tuDongGoi, taiLai, ...danhSachPhuThuoc]);
 
   return { duLieu, setDuLieu, dangTai, loi, taiLai };
