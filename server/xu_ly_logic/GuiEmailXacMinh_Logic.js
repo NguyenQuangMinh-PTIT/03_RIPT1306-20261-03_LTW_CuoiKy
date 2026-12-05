@@ -6,11 +6,6 @@ import { LoiUngDung } from './LoiUngDung_Logic.js';
 export const taoMaOTP6ChuSo = () => {
   return String(crypto.randomInt(100000, 1000000));
 };
-/*
- * [GHI CHÚ HÀM]: taoMaOTP6ChuSo
- * - Chức năng: Sinh mã xác minh OTP gồm 6 chữ số ngẫu nhiên an toàn mật mã học (CSPRNG) phục vụ khôi phục mật khẩu qua email.
- * - Kiến thức áp dụng: Node.js crypto.randomInt, ES6 Arrow Function, chống dự đoán số ngẫu nhiên như Math.random().
- */
 
 export const bamMaOTP = (maOTP) => {
   return crypto
@@ -18,11 +13,6 @@ export const bamMaOTP = (maOTP) => {
     .update(String(maOTP).trim())
     .digest('hex');
 };
-/*
- * [GHI CHÚ HÀM]: bamMaOTP
- * - Chức năng: Băm một chiều mã OTP bằng SHA-256 trước khi lưu vào MongoDB nhằm đảm bảo mã OTP không tồn tại dạng văn bản thuần trong CSDL.
- * - Kiến thức áp dụng: Node.js crypto.createHash('sha256'), nguyên tắc bảo mật lưu token khôi phục dưới dạng băm.
- */
 
 export const guiEmailMaOTPDatLaiMatKhau = async ({ emailNhan, hoTen, maOTP }) => {
   const coCauHinhSMTP = Boolean(bienMoiTruong.smtpUser && bienMoiTruong.smtpPass);
@@ -92,8 +82,3 @@ export const guiEmailMaOTPDatLaiMatKhau = async ({ emailNhan, hoTen, maOTP }) =>
     );
   }
 };
-/*
- * [GHI CHÚ HÀM]: guiEmailMaOTPDatLaiMatKhau
- * - Chức năng: Gửi email HTML chứa mã xác minh OTP 6 chữ số tới hộp thư thật của người dùng thông qua giao thức SMTP (Nodemailer + Gmail App Password), đồng thời hỗ trợ in mã ra console khi phát triển local chưa cấu hình SMTP.
- * - Kiến thức áp dụng: Thư viện nodemailer (createTransport, sendMail), ES6 Async/Await, Template String HTML Email, xử lý lỗi dịch vụ bên thứ ba.
- */
