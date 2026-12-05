@@ -56,7 +56,6 @@ const taoUngDungExpress = () => {
     });
   });
 
-  // Gắn các bộ định tuyến RESTful tách riêng theo từng tài nguyên số nhiều
   ungDung.use('/api/auth', boDinhTuyenXacThuc);
   ungDung.use('/api/users', boDinhTuyenNguoiDung);
   ungDung.use('/api/subjects', boDinhTuyenMonHoc);
@@ -65,17 +64,11 @@ const taoUngDungExpress = () => {
   ungDung.use('/api/attempts', boDinhTuyenLuotThi);
   ungDung.use('/api/statistics', boDinhTuyenThongKe);
 
-  // Middleware bắt 404 và xử lý lỗi tập trung đặt ở cuối chuỗi pipeline
   ungDung.use(xuLyKhongTimThayTuyenDuong);
   ungDung.use(xuLyLoiTapTrung);
 
   return ungDung;
 };
-/*
- * [GHI CHÚ HÀM]: taoUngDungExpress
- * - Chức năng: Khởi tạo và cấu hình thực thể Express gồm CORS theo danh sách domain hợp lệ, phân tích JSON body, health check, gắn 7 bộ định tuyến RESTful và chuỗi middleware xử lý lỗi tập trung.
- * - Kiến thức áp dụng: Express Application Factory, CORS Whitelist, RESTful Resource Routing, Middleware Pipeline Ordering (route -> 404 -> error handler).
- */
 
 const khoiDongMayChu = async () => {
   try {
@@ -93,10 +86,5 @@ const khoiDongMayChu = async () => {
     process.exit(1);
   }
 };
-/*
- * [GHI CHÚ HÀM]: khoiDongMayChu
- * - Chức năng: Kiểm tra biến môi trường, kết nối MongoDB thành công rồi mới mở cổng lắng nghe HTTP nhằm tránh nhận request khi CSDL chưa sẵn sàng.
- * - Kiến thức áp dụng: ES6 Async/Await, Fail-fast Startup Pattern, quản lý tiến trình Node.js (process.exit).
- */
 
 khoiDongMayChu();
