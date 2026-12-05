@@ -26,10 +26,5 @@ const khoiChayUngDungReact = () => {
     </StrictMode>
   );
 };
-/*
- * [GHI CHÚ HÀM]: khoiChayUngDungReact
- * - Chức năng: Điểm khởi động gắn ứng dụng React vào DOM gốc (#root), bao bọc đủ tầng Redux Toolkit Provider, 2 Context Providers (Dark/Light + Auth) và BrowserRouter.
- * - Kiến thức áp dụng: React 18 createRoot, StrictMode, Redux Provider, React Context Composition, React Router BrowserRouter.
- */
 
 khoiChayUngDungReact();

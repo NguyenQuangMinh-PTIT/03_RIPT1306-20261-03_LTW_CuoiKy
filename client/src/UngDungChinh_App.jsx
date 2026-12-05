@@ -21,7 +21,6 @@ import { TrangKhongTimThay404 } from './trang/TrangKhongTimThay404_UIUX.jsx';
 export const UngDungChinh = () => {
   return (
     <Routes>
-      {/* Nested Routes dùng chung layout <BoCucChinh /> có <Outlet /> */}
       <Route path="/" element={<BoCucChinh />}>
         <Route index element={<TrangChu />} />
         <Route path="dang-nhap" element={<TrangDangNhap />} />
@@ -29,7 +28,6 @@ export const UngDungChinh = () => {
         <Route path="quen-mat-khau" element={<TrangQuenMatKhau />} />
         <Route path="ky-thi" element={<TrangDanhSachKyThi />} />
 
-        {/* Tuyến dành cho người dùng đã đăng nhập */}
         <Route
           path="ho-so"
           element={
@@ -39,7 +37,6 @@ export const UngDungChinh = () => {
           }
         />
 
-        {/* Tuyến dành riêng cho Thí sinh */}
         <Route
           path="lam-bai-thi/:luotThiId"
           element={
@@ -57,7 +54,6 @@ export const UngDungChinh = () => {
           }
         />
 
-        {/* Xem kết quả bài thi: Thí sinh xem bài mình, Giảng viên/Admin xem bài thí sinh */}
         <Route
           path="ket-qua/:luotThiId"
           element={
@@ -67,7 +63,6 @@ export const UngDungChinh = () => {
           }
         />
 
-        {/* Tuyến phân hệ Giảng viên & Admin */}
         <Route
           path="giang-vien/cau-hoi"
           element={
@@ -93,7 +88,6 @@ export const UngDungChinh = () => {
           }
         />
 
-        {/* Tuyến phân hệ Quản trị viên (Admin) */}
         <Route
           path="admin/nguoi-dung"
           element={
@@ -111,14 +105,8 @@ export const UngDungChinh = () => {
           }
         />
 
-        {/* Trang 404 bắt mọi URL không tồn tại */}
         <Route path="*" element={<TrangKhongTimThay404 />} />
       </Route>
     </Routes>
   );
 };
-/*
- * [GHI CHÚ HÀM]: UngDungChinh (Main SPA Router Component)
- * - Chức năng: Định nghĩa toàn bộ sơ đồ điều hướng SPA gồm Nested Routes (<Outlet />), 3 Dynamic Routes (:luotThiId, :deThiId), phân quyền theo vai trò qua TuyenDuongBaoVe (<Navigate />) và trang 404.
- * - Kiến thức áp dụng: React Router v6 (Routes, Route, Nested Outlet, Dynamic Params, Protected Route Guard, 404 Wildcard).
- */
