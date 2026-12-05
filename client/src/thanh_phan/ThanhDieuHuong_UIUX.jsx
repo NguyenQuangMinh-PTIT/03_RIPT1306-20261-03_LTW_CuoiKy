@@ -94,10 +94,8 @@ export const ThanhDieuHuong = ({ thuGonSidebar = false, khiChuyenSidebar }) => {
 
   return (
     <>
-      {/* Thanh Header cố định nền xanh gradient phong cách LMS360 */}
       <header className="fixed inset-x-0 top-0 z-40 h-[68px] bg-gradient-to-r from-[#0e4a73] via-[#1c5e8c] to-[#3679a6] text-white shadow-md dark:from-[#07243b] dark:via-[#0d3556] dark:to-[#144a72]">
         <div className="flex h-full items-center justify-between gap-3 px-3 sm:px-5">
-          {/* Cụm Trái: Nút ẩn/hiện Sidebar + Logo */}
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -139,7 +137,6 @@ export const ThanhDieuHuong = ({ thuGonSidebar = false, khiChuyenSidebar }) => {
             </Link>
           </div>
 
-          {/* Cụm Giữa: Thanh tìm kiếm viên thuốc trắng giống LMS360 */}
           <form
             onSubmit={xuLyTimNhanh}
             role="search"
@@ -168,7 +165,6 @@ export const ThanhDieuHuong = ({ thuGonSidebar = false, khiChuyenSidebar }) => {
             </div>
           </form>
 
-          {/* Cụm Phải: Nút cam nổi CTA + Sáng/Tối + Đăng nhập viên thuốc trắng */}
           <div className="flex items-center gap-2 sm:gap-2.5">
             <Link
               to={duongDanHanhDongNhanh}
@@ -232,7 +228,6 @@ export const ThanhDieuHuong = ({ thuGonSidebar = false, khiChuyenSidebar }) => {
         </div>
       </header>
 
-      {/* Thanh bên trái cố định màu xanh Navy đậm (#08345c) phong cách LMS360 trên Desktop */}
       <aside
         aria-label="Thanh công cụ bên trái"
         className={`fixed bottom-0 left-0 top-[68px] z-30 hidden w-[88px] flex-col items-center bg-[#08345c] py-3 text-white shadow-lg transition-transform duration-300 dark:bg-[#051c33] lg:flex ${
@@ -275,7 +270,6 @@ export const ThanhDieuHuong = ({ thuGonSidebar = false, khiChuyenSidebar }) => {
         </nav>
       </aside>
 
-      {/* Ngăn kéo điều hướng trượt trên điện thoại & máy tính bảng */}
       {moMenuDiDong && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
@@ -376,8 +370,3 @@ export const ThanhDieuHuong = ({ thuGonSidebar = false, khiChuyenSidebar }) => {
     </>
   );
 };
-/*
- * [GHI CHÚ HÀM]: ThanhDieuHuong (LMS360 App-Shell Header & Dark-Navy Icon Rail Component)
- * - Chức năng: Thanh tiêu đề gradient xanh cố định tích hợp tìm kiếm toàn cục, nút CTA cam nổi, chuyển đổi Sáng/Tối và thanh công cụ dọc màu xanh navy (#08345c) bên trái có trạng thái NavLink active.
- * - Kiến thức áp dụng: HTML5 ngữ nghĩa (<header>, <aside>, <nav>), React Router NavLink (isActive) & useNavigate, Context API (useXacThuc, useGiaoDienSangToi), Responsive Mobile Drawer.
- */

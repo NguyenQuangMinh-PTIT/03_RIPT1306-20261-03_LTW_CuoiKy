@@ -126,8 +126,3 @@ export const OChonNhapLieu = forwardRef(function OChonNhapLieu(
     </div>
   );
 });
-/*
- * [GHI CHÚ HÀM]: OChonNhapLieu (Reusable Controlled Input Component)
- * - Chức năng: Thành phần nhập liệu ngữ nghĩa gắn chặt <label htmlFor> với input/textarea/select, hỗ trợ hiển thị lỗi kiểm tra dữ liệu (validation) rõ ràng và aria-invalid.
- * - Kiến thức áp dụng: HTML ngữ nghĩa (label + htmlFor + role="alert"), Controlled Component Pattern, ES6 Destructuring + Rest Props, ổn định key cho option.
- */
