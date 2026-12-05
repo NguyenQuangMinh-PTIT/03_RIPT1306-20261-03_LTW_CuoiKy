@@ -141,7 +141,6 @@ export const TrangNganHangCauHoi = () => {
           }
         />
 
-        {/* Bộ lọc ngân hàng câu hỏi */}
         <div className="grid gap-3 sm:grid-cols-12">
         <div className="relative sm:col-span-4">
           <label htmlFor="tim-cau-hoi" className="sr-only">Tìm nội dung câu hỏi</label>
@@ -336,8 +335,3 @@ export const TrangNganHangCauHoi = () => {
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: TrangNganHangCauHoi (Lecturer Question Bank Page)
- * - Chức năng: Trang quản lý ngân hàng câu hỏi cho Giảng viên/Admin hỗ trợ CRUD đầy đủ, lọc đa tiêu chí, tìm kiếm debounce, phân trang server và nhập hàng loạt từ Excel/CSV.
- * - Kiến thức áp dụng: Custom Hooks (useChongRungTimKiem, useGoiDuLieu), Modal Composition (FormCauHoi, HopThoaiNhapExcel, HopThoaiXacNhan), Server-side Pagination & Filtering.
- */

@@ -34,11 +34,6 @@ const chuanHoaKhoaCot = (tenCot) =>
     .replace(/đ/g, 'd')
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_|_$/g, '');
-/*
- * [GHI CHÚ HÀM]: chuanHoaKhoaCot
- * - Chức năng: Chuẩn hóa tiêu đề cột từ file Excel/CSV (bỏ dấu tiếng Việt, chữ thường, gạch dưới) để nhận diện linh hoạt tên cột người dùng đặt.
- * - Kiến thức áp dụng: Unicode Normalization (String.prototype.normalize('NFD')), Regular Expression (RegExp), ES6 Arrow Function.
- */
 
 const layGiaTriCot = (dongDaChuanHoa, danhSachTenCot) => {
   for (const tenCot of danhSachTenCot) {
@@ -52,11 +47,6 @@ const layGiaTriCot = (dongDaChuanHoa, danhSachTenCot) => {
   }
   return '';
 };
-/*
- * [GHI CHÚ HÀM]: layGiaTriCot
- * - Chức năng: Lấy giá trị từ một dòng Excel theo nhiều bí danh cột (ví dụ: noi_dung / cau_hoi / question), giúp file nhập linh hoạt hơn.
- * - Kiến thức áp dụng: ES6 for...of loop, Defensive Programming xử lý null/undefined/chuỗi rỗng.
- */
 
 export const phanTichTepCauHoiExcelCSV = (boDemTep, monHocId, nguoiTaoId) => {
   const laTepExcelNhiPhan =
@@ -178,11 +168,6 @@ export const phanTichTepCauHoiExcelCSV = (boDemTep, monHocId, nguoiTaoId) => {
 
   return { danhSachHopLe, danhSachLoi };
 };
-/*
- * [GHI CHÚ HÀM]: phanTichTepCauHoiExcelCSV
- * - Chức năng: Đọc dữ liệu nhị phân (Buffer) từ file Excel (.xlsx, .xls) hoặc CSV, kiểm tra hợp lệ từng dòng và tách riêng danh sách câu hỏi hợp lệ cùng báo cáo lỗi chi tiết theo số dòng.
- * - Kiến thức áp dụng: Thư viện xlsx (SheetJS), Buffer parsing với UTF-8 (codepage 65001), ES6 Object.entries/reduce/Set, xử lý dữ liệu hàng loạt (Batch Import).
- */
 
 export const taoTepMauExcelCauHoi = () => {
   const duLieuMau = [
@@ -231,8 +216,3 @@ export const taoTepMauExcelCauHoi = () => {
 
   return XLSX.write(soLamViec, { type: 'buffer', bookType: 'xlsx' });
 };
-/*
- * [GHI CHÚ HÀM]: taoTepMauExcelCauHoi
- * - Chức năng: Sinh trực tiếp file Excel mẫu (.xlsx) trong bộ nhớ RAM kèm 2 câu hỏi ví dụ (1 đáp án và nhiều đáp án) để Giảng viên tải xuống nhập liệu nhanh.
- * - Kiến thức áp dụng: Thư viện xlsx (json_to_sheet, book_new, write buffer), xử lý file nhị phân không cần ghi tệp tạm ra ổ cứng.
- */

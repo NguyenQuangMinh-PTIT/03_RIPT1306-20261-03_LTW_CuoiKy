@@ -10,11 +10,6 @@ const taoDapAnMacDinh = () => [
   { maTam: 'c', noiDung: '', laDapAnDung: false },
   { maTam: 'd', noiDung: '', laDapAnDung: false },
 ];
-/*
- * [GHI CHÚ HÀM]: taoDapAnMacDinh
- * - Chức năng: Khởi tạo mảng 4 phương án trả lời trống với khóa ổn định (maTam) khi Giảng viên tạo câu hỏi mới.
- * - Kiến thức áp dụng: Pure Factory Function, Stable React Keys không phụ thuộc index khi thêm/xóa phương án động.
- */
 
 export const FormCauHoi = ({
   dangMo,
@@ -69,7 +64,6 @@ export const FormCauHoi = ({
   const doiLoaiCauHoi = (loaiMoi) => {
     setLoaiCauHoi(loaiMoi);
     if (loaiMoi === 'mot_dap_an') {
-      // Nếu chuyển về 1 đáp án đúng, giữ lại đúng 1 phương án đúng đầu tiên
       let daCoDung = false;
       setDanhSachDapAn((cu) =>
         cu.map((da) => {
@@ -250,7 +244,6 @@ export const FormCauHoi = ({
             loi={loiForm.noiDung}
           />
 
-          {/* Khu vực phương án động */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -333,8 +326,3 @@ export const FormCauHoi = ({
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: FormCauHoi (Controlled Modal Form Component)
- * - Chức năng: Biểu mẫu kiểm soát (Controlled Form) thêm/sửa câu hỏi hỗ trợ thêm bớt phương án động (2-6 đáp án), chuyển đổi câu 1/nhiều đáp án và kiểm tra tính hợp lệ trước khi gửi server.
- * - Kiến thức áp dụng: Controlled Form Validation, Immutable Array Updates (map/filter/spread), React useEffect đồng bộ dữ liệu sửa, Stable Key (maTam).
- */

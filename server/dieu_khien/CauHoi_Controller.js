@@ -80,11 +80,6 @@ export const layDanhSachCauHoi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: layDanhSachCauHoi
- * - Chức năng: Lấy danh sách ngân hàng câu hỏi cho Giảng viên/Admin hỗ trợ lọc theo môn học, nhiều mức độ khó ($in), loại câu hỏi, tìm kiếm từ khóa ($regex), phân trang và sắp xếp ở server.
- * - Kiến thức áp dụng: MongoDB Operators ($in, $regex), Mongoose populate/skip/limit/sort, Promise.all, bảo mật chỉ cấp quyền cho Giảng viên và Admin.
- */
 
 export const thongKeSoCauHoiTheoDoKho = bocBatLoiAsync(async (req, res) => {
   const { monHocId } = req.params;
@@ -124,11 +119,6 @@ export const thongKeSoCauHoiTheoDoKho = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: thongKeSoCauHoiTheoDoKho
- * - Chức năng: Đếm số câu hỏi hiện có trong ngân hàng theo từng mức độ (Dễ, Trung bình, Khó) của một môn học để hỗ trợ giao diện tạo đề thi bốc ngẫu nhiên.
- * - Kiến thức áp dụng: MongoDB Aggregation Pipeline ($match, $group, $sum), ES6 Object Spread, Mongoose ObjectId.
- */
 
 export const layChiTietCauHoi = bocBatLoiAsync(async (req, res) => {
   const cauHoi = await CauHoi.findById(req.params.id)
@@ -144,11 +134,6 @@ export const layChiTietCauHoi = bocBatLoiAsync(async (req, res) => {
     duLieu: cauHoi,
   });
 });
-/*
- * [GHI CHÚ HÀM]: layChiTietCauHoi
- * - Chức năng: Lấy thông tin chi tiết một câu hỏi theo ID (chỉ dành cho Giảng viên và Admin).
- * - Kiến thức áp dụng: Mongoose findById().populate(), HTTP 200/404.
- */
 
 export const taoCauHoi = bocBatLoiAsync(async (req, res) => {
   const {
@@ -190,11 +175,6 @@ export const taoCauHoi = bocBatLoiAsync(async (req, res) => {
     duLieu: ketQuaDayDu,
   });
 });
-/*
- * [GHI CHÚ HÀM]: taoCauHoi
- * - Chức năng: Tạo mới câu hỏi trắc nghiệm (1 đáp án hoặc nhiều đáp án đúng) vào ngân hàng của môn học tương ứng.
- * - Kiến thức áp dụng: ES6 Destructuring, Array.prototype.map làm sạch subdocument, Mongoose create() + populate(), HTTP 201 Created.
- */
 
 export const capNhatCauHoi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -244,11 +224,6 @@ export const capNhatCauHoi = bocBatLoiAsync(async (req, res) => {
     duLieu: ketQua,
   });
 });
-/*
- * [GHI CHÚ HÀM]: capNhatCauHoi
- * - Chức năng: Chỉnh sửa nội dung, độ khó và phương án của câu hỏi (kiểm tra quyền sở hữu ở server: chủ sở hữu hoặc Admin; giữ nguyên _id đáp án cũ nếu có để không vỡ lịch sử chấm).
- * - Kiến thức áp dụng: Ownership Authorization (HTTP 403), Mongoose save() kích hoạt custom validator, Conditional Object Spread.
- */
 
 export const xoaCauHoi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -284,11 +259,6 @@ export const xoaCauHoi = bocBatLoiAsync(async (req, res) => {
     thongBao: 'Đã xóa câu hỏi khỏi ngân hàng thành công',
   });
 });
-/*
- * [GHI CHÚ HÀM]: xoaCauHoi
- * - Chức năng: Xóa câu hỏi theo ID sau khi xác minh quyền sở hữu và chắc chắn câu hỏi chưa được gắn vào đề thi nào.
- * - Kiến thức áp dụng: Kiểm tra quyền sở hữu (HTTP 403), toàn vẹn tham chiếu với DeThi (HTTP 409), Async/Await.
- */
 
 export const nhapCauHoiTuExcelCSV = bocBatLoiAsync(async (req, res) => {
   const { monHoc } = req.body || {};
@@ -339,11 +309,6 @@ export const nhapCauHoiTuExcelCSV = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: nhapCauHoiTuExcelCSV
- * - Chức năng: Xử lý POST /api/questions/import — đọc tệp Excel/CSV từ Multer memoryStorage, lọc và thêm hàng loạt câu hỏi hợp lệ vào MongoDB, trả báo cáo lỗi chi tiết từng dòng.
- * - Kiến thức áp dụng: Multer file upload (req.file.buffer), SheetJS xlsx parsing, Mongoose insertMany() batch insert, HTTP 201/400.
- */
 
 export const taiTepMauExcel = bocBatLoiAsync(async (_req, res) => {
   const boDemExcel = taoTepMauExcelCauHoi();
@@ -359,8 +324,3 @@ export const taiTepMauExcel = bocBatLoiAsync(async (_req, res) => {
 
   return res.status(200).send(boDemExcel);
 });
-/*
- * [GHI CHÚ HÀM]: taiTepMauExcel
- * - Chức năng: Trả về tệp Excel mẫu (.xlsx) chuẩn cột giúp Giảng viên tải về điền câu hỏi và kiểm thử tính năng import nhanh chóng.
- * - Kiến thức áp dụng: HTTP Binary Response Headers (Content-Type, Content-Disposition attachment), truyền Buffer trực tiếp trong Express.
- */

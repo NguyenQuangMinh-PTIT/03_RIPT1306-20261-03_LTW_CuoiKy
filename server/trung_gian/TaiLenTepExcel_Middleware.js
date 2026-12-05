@@ -3,7 +3,7 @@ import multer from 'multer';
 import { LoiUngDung } from '../xu_ly_logic/LoiUngDung_Logic.js';
 
 const DUOI_TEP_HOP_LE = ['.xlsx', '.xls', '.csv'];
-const DUNG_LUONG_TOI_DA_BYTES = 5 * 1024 * 1024; // 5 MB
+const DUNG_LUONG_TOI_DA_BYTES = 5 * 1024 * 1024;
 
 const boLocTepExcelCSV = (_req, tep, callback) => {
   const duoiTep = path.extname(tep.originalname || '').toLowerCase();
@@ -18,11 +18,6 @@ const boLocTepExcelCSV = (_req, tep, callback) => {
   }
   return callback(null, true);
 };
-/*
- * [GHI CHÚ HÀM]: boLocTepExcelCSV
- * - Chức năng: Kiểm tra phần mở rộng tệp tải lên phía server, từ chối ngay các định dạng ngoài .xlsx, .xls và .csv để đảm bảo an toàn upload.
- * - Kiến thức áp dụng: Multer fileFilter, Node.js path.extname, kiểm tra định dạng tệp ở phía Backend.
- */
 
 const cauHinhMulter = multer({
   storage: multer.memoryStorage(),

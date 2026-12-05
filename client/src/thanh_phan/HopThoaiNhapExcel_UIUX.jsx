@@ -178,8 +178,3 @@ export const HopThoaiNhapExcel = ({
     </div>
   );
 };
-/*
- * [GHI CHÚ HÀM]: HopThoaiNhapExcel (Bulk Import Excel/CSV Modal Component)
- * - Chức năng: Cho phép Giảng viên tải file mẫu .xlsx và upload tệp Excel/CSV để nhập hàng loạt câu hỏi, hiển thị trực quan số câu thành công và danh sách lỗi theo từng dòng.
- * - Kiến thức áp dụng: React useRef (reset input file), useState, Async/Await upload FormData, xử lý và hiển thị danh sách lỗi chi tiết từ server.
- */
