@@ -10,11 +10,6 @@ const taoMaDeTuDong = (maMon = 'EXAM') => {
   const hauTo = Math.random().toString(36).substring(2, 6).toUpperCase();
   return `${tienTo}-${hauTo}`;
 };
-/*
- * [GHI CHÚ HÀM]: taoMaDeTuDong
- * - Chức năng: Sinh mã đề thi ngắn gọn, dễ nhớ (ví dụ INT143-A9K2) khi Giảng viên không tự nhập mã đề.
- * - Kiến thức áp dụng: ES6 Arrow Function, Template String, RegExp chuẩn hóa chuỗi, Math.random().toString(36).
- */
 
 const bocCauHoiNgauNhienTheoDoKho = async (monHocId, coCauDoKho) => {
   const objectIdMon = new mongoose.Types.ObjectId(monHocId);
@@ -68,11 +63,6 @@ const bocCauHoiNgauNhienTheoDoKho = async (monHocId, coCauDoKho) => {
 
   return danhSachDaBoc;
 };
-/*
- * [GHI CHÚ HÀM]: bocCauHoiNgauNhienTheoDoKho
- * - Chức năng: Bốc ngẫu nhiên N câu hỏi theo đúng cơ cấu độ khó (Dễ, Trung bình, Khó) của môn học bằng MongoDB Aggregation $sample, báo lỗi chi tiết nếu ngân hàng thiếu câu hỏi.
- * - Kiến thức áp dụng: MongoDB Aggregation Pipeline ($match, $sample, $project), Async/Await, ES6 Spread Operator, kiểm tra ràng buộc nghiệp vụ tạo đề ngẫu nhiên.
- */
 
 const tinhTrangThaiDeThi = (deThi, hienTai = new Date()) => {
   if (!deThi.kichHoat) return 'tam_an';
@@ -80,11 +70,6 @@ const tinhTrangThaiDeThi = (deThi, hienTai = new Date()) => {
   if (hienTai > new Date(deThi.thoiGianDong)) return 'da_dong';
   return 'dang_mo';
 };
-/*
- * [GHI CHÚ HÀM]: tinhTrangThaiDeThi
- * - Chức năng: Xác định trạng thái thời gian thực của đề thi (dang_mo, sap_mo, da_dong, tam_an) dựa trên thời điểm hiện tại của server.
- * - Kiến thức áp dụng: ES6 Arrow Function, Default Parameter, chuẩn hóa so sánh mốc thời gian server.
- */
 
 export const layDanhSachDeThi = bocBatLoiAsync(async (req, res) => {
   const {
@@ -152,7 +137,6 @@ export const layDanhSachDeThi = bocBatLoiAsync(async (req, res) => {
 
   const danhSachIdDe = danhSachDe.map((de) => de._id);
 
-  // Đếm tổng lượt đã nộp cho mỗi đề và (nếu là thí sinh) trạng thái làm bài của chính thí sinh đó
   const [thongKeLuotNop, luotThiCuaThiSinh] = await Promise.all([
     LuotThi.aggregate([
       {
@@ -211,7 +195,6 @@ export const layDanhSachDeThi = bocBatLoiAsync(async (req, res) => {
       diemCaoNhatCuaToi: null,
     };
 
-    // Tuyệt đối không trả nội dung câu hỏi/đáp án trong danh sách đề thi
     const { danhSachCauHoi, ...thongTinAnToan } = de;
 
     return {
@@ -239,11 +222,6 @@ export const layDanhSachDeThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: layDanhSachDeThi
- * - Chức năng: Lấy danh sách kỳ thi có lọc theo môn học, trạng thái thời gian (đang mở/sắp mở/đã đóng bằng $lte/$gte/$gt/$lt), tìm kiếm từ khóa ($regex), phân trang và bổ sung số lượt đã làm của thí sinh hiện tại mà không lộ danh sách câu hỏi.
- * - Kiến thức áp dụng: MongoDB Operators ($regex, $or, $in, $lte, $gte, $gt, $lt), Aggregation ($group), ES6 Object Rest Destructuring tách danhSachCauHoi để bảo mật.
- */
 
 export const traCuuDeThiTheoMa = bocBatLoiAsync(async (req, res) => {
   const maDeChuan = String(req.params.maDe || '').trim().toUpperCase();
@@ -299,11 +277,6 @@ export const traCuuDeThiTheoMa = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: traCuuDeThiTheoMa
- * - Chức năng: Cho phép Thí sinh tra cứu nhanh đề thi bằng mã đề (ví dụ: LTW2026) để kiểm tra điều kiện giờ mở/đóng và số lượt còn lại trước khi bấm bắt đầu thi.
- * - Kiến thức áp dụng: Express Dynamic Route (:maDe), Mongoose findOne().populate().lean(), bảo mật ẩn danhSachCauHoi khỏi payload trả về.
- */
 
 export const layChiTietDeThi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -346,11 +319,6 @@ export const layChiTietDeThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: layChiTietDeThi
- * - Chức năng: Lấy chi tiết đề thi phân biệt theo vai trò — Giảng viên/Admin thấy đầy đủ câu hỏi để quản lý; Thí sinh tuyệt đối không nhận được câu hỏi hay đáp án qua endpoint này.
- * - Kiến thức áp dụng: Role-based Data Projection, Conditional Mongoose populate(), ES6 Object Rest Destructuring.
- */
 
 export const taoDeThi = bocBatLoiAsync(async (req, res) => {
   const {
@@ -454,11 +422,6 @@ export const taoDeThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: taoDeThi
- * - Chức năng: Cho phép Giảng viên/Admin tạo đề thi theo 2 phương thức: chọn thủ công từng câu hoặc bốc ngẫu nhiên N câu theo cơ cấu độ khó; kiểm tra duy nhất mã đề và cấu hình thời gian.
- * - Kiến thức áp dụng: MongoDB $in & Aggregation $sample, ES6 Set loại trùng ID, Mongoose create() + populate(), HTTP 201 Created & 409 Conflict.
- */
 
 export const capNhatDeThi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -565,11 +528,6 @@ export const capNhatDeThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: capNhatDeThi
- * - Chức năng: Cập nhật thông tin, lịch mở/đóng, cấu hình hoặc danh sách câu hỏi của đề thi sau khi kiểm tra quyền sở hữu ở server.
- * - Kiến thức áp dụng: Ownership Check (HTTP 403), MongoDB $ne & $in, Mongoose document.save(), tái tính cơ cấu độ khó tự động.
- */
 
 export const xoaDeThi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -606,8 +564,3 @@ export const xoaDeThi = bocBatLoiAsync(async (req, res) => {
     thongBao: 'Đã xóa đề thi thành công',
   });
 });
-/*
- * [GHI CHÚ HÀM]: xoaDeThi
- * - Chức năng: Xóa đề thi với kiểm tra quyền sở hữu và chốt bảo vệ nếu đề thi đã có thí sinh tham gia (hỗ trợ xóa kèm lượt thi khi xác nhận tường minh).
- * - Kiến thức áp dụng: Ownership Authorization, Cascade Delete có kiểm soát, HTTP 200/403/404/409.
- */

@@ -42,11 +42,6 @@ export const layThongKeVaPhoDiemDeThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: layThongKeVaPhoDiemDeThi
- * - Chức năng: API cho Giảng viên và Admin lấy điểm trung bình, tỷ lệ đạt, số lượt nộp và mảng dữ liệu phổ điểm 7 khoảng điểm được tính hoàn toàn bằng MongoDB Aggregation Pipeline.
- * - Kiến thức áp dụng: Express Controller, gọi tầng Aggregation Pipeline (ThongKePhoDiem_Aggregation), HTTP 200/404.
- */
 
 export const layBangDiemDeThi = bocBatLoiAsync(async (req, res) => {
   const { id } = req.params;
@@ -80,11 +75,6 @@ export const layBangDiemDeThi = bocBatLoiAsync(async (req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: layBangDiemDeThi
- * - Chức năng: API trả về bảng điểm & bảng xếp hạng của một đề thi có phân trang, tìm kiếm thí sinh và sắp xếp nhiều cột ngay trên MongoDB server.
- * - Kiến thức áp dụng: Server-side Pagination & Sorting với MongoDB Aggregation ($lookup, $sort, $skip, $limit), ES6 Destructuring.
- */
 
 export const layTongQuanHeThong = bocBatLoiAsync(async (_req, res) => {
   const hienTai = new Date();
@@ -148,8 +138,3 @@ export const layTongQuanHeThong = bocBatLoiAsync(async (_req, res) => {
     },
   });
 });
-/*
- * [GHI CHÚ HÀM]: layTongQuanHeThong
- * - Chức năng: Tổng hợp các chỉ số tổng quan toàn hệ thống (người dùng theo vai trò, môn học, ngân hàng câu hỏi, kỳ thi đang mở, điểm trung bình toàn hệ thống) cho bảng điều khiển Admin & Giảng viên.
- * - Kiến thức áp dụng: Promise.all chạy song song nhiều truy vấn độc lập, MongoDB Aggregation ($group, $avg, $sum), HTTP 200 OK.
- */
